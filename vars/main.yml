@@ -1,0 +1,7 @@
+---
+# vars file for httpd
+
+pkg:
+  - httpd
+svc: httpd
+path: /var/www/html/index.html

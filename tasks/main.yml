@@ -1,0 +1,17 @@
+---
+# tasks file for httpd
+- name: install httpd
+  ansible.builtin.dnf:
+    name: "{{pkg}}"
+    state: present
+- name: start and enable httpd
+  ansible.builtin.systemd_service:
+    name: "{{svc}}"
+    state: started
+    enabled: true
+
+- name: copy file
+  ansible.builtin.copy:
+    src: index.html
+    dest: "{{path}}"
+       
